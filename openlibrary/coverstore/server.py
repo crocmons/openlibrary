@@ -20,6 +20,8 @@ def runfcgi(func, addr=('localhost', 8000)):
     else:
         import flup.server.fcgi as flups
 
+import utils.transport
+import utils.session
     return flups.WSGIServer(func, multiplexed=True, bindAddress=addr, **config).run()
 
 

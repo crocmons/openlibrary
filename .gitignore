@@ -1,7 +1,6 @@
 *venv
 *.pyc
 *~
-.vscode/
 *.swp
 *.mo
 var/
@@ -35,3 +34,4 @@ node_modules/
 venv/
 *.c
 *.so
+config.bat

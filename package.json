@@ -16,11 +16,11 @@
   "scripts": {
     "watch": "npx webpack --watch --mode=development --progress",
     "watch-css": "npm-watch build-assets:css",
-    "build-assets:webpack": "env NODE_ENV=production npx webpack --mode=production",
-    "build-assets": "make js && make css && make components",
-    "build-assets:css": "make css",
-    "build-assets:components": "make components",
-    "build-assets:js": "make js",
+    "build-assets:webpack": "node init && env NODE_ENV=production npx webpack --mode=production",
+    "build-assets": "node init && make js && make css && make components",
+    "build-assets:css": "node init && make css",
+    "build-assets:components": "node init && make components",
+    "build-assets:js": "node init && make js",
     "svg-min": "svgo --config config/svgo.config.js static/images/**/*.svg static/images/*.svg",
     "lint": "npx concurrently --group npm:lint:js npm:lint:css",
     "lint:js": "eslint --ext js,vue .",
@@ -31,7 +31,7 @@
     "test": "npm run test:js && bundlesize",
     "test:js": "jest",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   },
   "devDependencies": {
     "@babel/core": "^7.22.20",
